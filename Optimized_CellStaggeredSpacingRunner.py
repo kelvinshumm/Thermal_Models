@@ -1,4 +1,4 @@
-import CellStaggeredSpacing as cs
+import Optimized_CellStaggeredSpacing as cs
 import matplotlib.pyplot as plt
 import numpy as np
 
