@@ -86,7 +86,7 @@ def find_max_power_interval_optimized(file_path, output_file=None, sheet_name=0,
 if __name__ == "__main__":
     # find max power interval and save to file - UPDATE PATH
     input_file = r"C:\Users\layla\Downloads\Log__2025_04_28__00_57_22.xlsx"
-    output_file = r"C:\Users\kelvi\Downloads\LHR\Coding"
+    output_file = r"C:\Users\kelvi\Downloads\LHR\Coding\maxPowerInterval.xlsx"
     df_interval = find_max_power_interval_optimized(input_file, output_file)
 
     # calculate efficiencies and losses for the interval
@@ -101,7 +101,7 @@ if __name__ == "__main__":
     df_interval['Total Heat Generation'] = df_interval['Inverter Losses'] + df_interval['Motor Losses']
 
     # save final results - UPDATE w/ PATH
-    df_interval.to_excel(r"C:\Users\kelvi\Downloads\LHR\Coding", index=False) #change path if necessary
+    df_interval.to_excel(r"C:\Users\kelvi\Downloads\LHR\Coding\output_with_efficiency.xlsx", index=False) #change path if necessary
     print("Process Completed. Results saved to output_with_efficiency.xlsx")
 
     plt.figure(figsize=(10,6))
