@@ -10,17 +10,17 @@ s.cellProperties(
     cell_mass=0.047,                # kg
     cell_internal_resistance=0.008,   # Ohm
     current=3.0,                    # A, fallback constant current - only used if test_data_grabber doesn't find a current column
-    time=681.6,                     # s, duration of test/simulation - should match the duration of your test data
+    time=681.6,                     # s, fallback duration - only used if test_data_grabber hasn't loaded test data yet (once loaded, actual test duration is auto-detected)
     loc= (-2, -1, 0, 1, 2),                          # sensor location code(s): -2=bottom, -1=lower-mid, 0=middle, 1=upper-mid, 2=top; pass a list for multiple sensors
 )
 
 # Air properties - UPDATE with your test's air/cooling conditions
 s.airProperties(
-    air_density=1.225,              # kg/m3
-    air_thermal_conductivity=0.025, # W/mK
-    air_specific_heat_capacity=1005,# J/kgC
-    air_dynamic_viscosity=18.74e-6, # Pa*s
-    ambient_temp=25,                # C
+    air_density=1.1614,             # kg/m3, at ~25-27C (1.225 is the 15C sea-level value, not 25C)
+    air_thermal_conductivity=0.02625,# W/mK, at ~25-27C
+    air_specific_heat_capacity=1007,# J/kgC, at ~25-27C
+    air_dynamic_viscosity=18.46e-6, # Pa*s, at ~25-27C
+    ambient_temp=25,                # C, note: overwritten by test_data_grabber's first measured temperature once test data is loaded
     air_velocity=0,                 # m/s, 0 = natural convection only
 )
 
@@ -39,7 +39,7 @@ print(f"Best fit thermal conductivity: {k_fit:.4f} W/mK")
 print(f"Best fit specific heat capacity: {c_fit:.4f} J/kgC")
 
 # Run simulation with fitted values and compare against measured data
-xvals, time_vals, t_sim = s.cell_simulation(k_fit, c_fit)
+_, time_vals, t_sim = s.cell_simulation(k_fit, c_fit)
 
 location = s.temp_sensor_loc
 if not isinstance(location, (list, tuple)):

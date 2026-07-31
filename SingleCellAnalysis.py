@@ -9,6 +9,7 @@ class SingleCellAnalysis:
     def __init__(self ):
         self.current_measured = None #overwritten by test_data_grabber if the test data includes a current column
         self.voltage_measured = None #overwritten by test_data_grabber if the test data includes a voltage column, kept for reference/plotting only
+        self.time_measured = None #overwritten by test_data_grabber; used to auto-detect simulation runtime once test data is loaded
 
     def cellProperties(self, cell_diameter, cell_height, cell_mass, cell_internal_resistance, current, time, loc):
         #Defining cell properties to be inputted
@@ -130,7 +131,7 @@ class SingleCellAnalysis:
             raise RuntimeError("c value reached NaN, check guess function, input, or excel sheet")
 
         dx = self.dx
-        runtime = self.time
+        runtime = self.time_measured[-1] if self.time_measured is not None else self.time #uses actual test duration from loaded data when available, otherwise falls back to the manually-set time
         num_nodes = self.num_nodes
         t_ambient = self.amb_temp
         r_per_node = self.r_per_node #resistance per node; combined with instantaneous current below to get heat generation per node
@@ -182,7 +183,7 @@ class SingleCellAnalysis:
         """
         k_guess, c_guess = parameters
 
-        x_vals, time_vals, t_sim = self.cell_simulation(k_guess, c_guess) #run cell sim with guessed parameters
+        _, time_vals, t_sim = self.cell_simulation(k_guess, c_guess) #run cell sim with guessed parameters
 
         location = self.temp_sensor_loc #node index (one sensor) or list of node indices (multiple sensors)
         if not isinstance(location, (list, tuple)):
